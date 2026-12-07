@@ -2939,12 +2939,12 @@ body,
   bottom: auto;
   top: auto;
   width: 100%;
-  height: 735px;
-  max-height: 735px;
+  height: auto;
+  max-height: none;
   min-width: 0;
   margin: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  overflow: visible;
+  overscroll-behavior: auto;
 }
 
 .booking-map-stage {
@@ -6361,4 +6361,25 @@ body,
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+/* The trip planner uses one page scrollbar and inexpensive map overlays.
+   Large backdrop blurs and the full-screen pointer glow compete with map painting. */
+.app-shell-find .app-main {
+  animation: none;
+}
+
+.app-shell-find .booking-map-stage .osm-map {
+  filter: none;
+}
+
+.app-shell-find .flux-nav.navbar,
+.app-shell-find .booking-sheet,
+.app-shell-find .booking-map-head,
+.app-shell-find .booking-map-stage .map-search-block,
+.app-shell-find .booking-map-stage .map-pin-mode,
+.app-shell-find .booking-map-stage .map-secondary-tools {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: #11131d;
 }

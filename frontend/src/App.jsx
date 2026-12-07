@@ -28,8 +28,8 @@ function RequireUser() {
 
 export default function App() {
   const location = useLocation();
-  return <div className="app-shell">
-    <AmbientGlow />
+  return <div className={`app-shell${location.pathname === '/find' ? ' app-shell-find' : ''}`}>
+    {location.pathname !== '/find' && <AmbientGlow />}
     <BackendStatus />
     <Navbar />
     <main key={location.pathname + location.search} className="app-main" id="main-content">
