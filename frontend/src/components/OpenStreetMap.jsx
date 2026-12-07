@@ -262,7 +262,8 @@ export function LocationMapPicker({
     let active = true;
     ensureLeaflet().then(L => {
       if (!active || !container.current || mapRef.current) return;
-      const map = L.map(container.current, { scrollWheelZoom: true, zoomControl: true }).setView(DEFAULT_CENTER, 12);
+      // Keep the wheel available for page scrolling, even when the pointer is over the map.
+      const map = L.map(container.current, { scrollWheelZoom: false, zoomControl: true }).setView(DEFAULT_CENTER, 12);
       L.tileLayer(TILE_URL, {
         maxZoom: 19,
         attribution: '&copy; OpenStreetMap contributors'
@@ -477,7 +478,7 @@ export function GroupMap({
       if (!active || !container.current || mapRef.current) return;
 
       const map = L.map(container.current, {
-        scrollWheelZoom: true,
+        scrollWheelZoom: false,
         zoomControl: true
       }).setView(DEFAULT_CENTER, 12);
 
