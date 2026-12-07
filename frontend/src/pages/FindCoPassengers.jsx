@@ -10,6 +10,16 @@ import { loadSavedPlaces } from '../utils/savedPlaces';
 
 const COMMUTE_KEY = 'flux_daily_commute';
 
+function openDeparturePicker(event) {
+  const input = event.currentTarget;
+  try {
+    input.showPicker?.();
+  } catch (_) {
+    // Keep keyboard/manual entry available if the browser cannot open a picker.
+    input.focus();
+  }
+}
+
 function nextDepartureFromClock(clock) {
   if (!clock) return '';
   const [hours, minutes] = clock.split(':').map(Number);
@@ -219,17 +229,31 @@ function RequestForm({ useDailyCommute = false, inviteGroupId = null }) {
       />
 
       <form className="form booking-form" onSubmit={submit}>
-        <label className="field booking-time-field">
-          <span>Leaving</span>
-          <input
-            type="datetime-local"
-            value={departureTime}
-            onChange={event => setDepartureTime(event.target.value)}
-            required
-            disabled={busy || Boolean(inviteGroupId)}
-          />
-          {inviteGroupId && <small>Departure comes from the invite.</small>}
-        </label>
+        <div className="booking-departure-fields">
+          <label className="field booking-time-field">
+            <span>Departure date</span>
+            <input
+              type="date"
+              onClick={openDeparturePicker}
+              value={departureTime.split('T')[0] || ''}
+              onChange={event => setDepartureTime(`${event.target.value}T${departureTime.split('T')[1] || ''}`)}
+              required
+              disabled={busy || Boolean(inviteGroupId)}
+            />
+          </label>
+          <label className="field booking-time-field">
+            <span>Departure time</span>
+            <input
+              type="time"
+              onClick={openDeparturePicker}
+              value={(departureTime.split('T')[1] || '').slice(0, 5)}
+              onChange={event => setDepartureTime(`${departureTime.split('T')[0] || ''}T${event.target.value}`)}
+              required
+              disabled={busy || Boolean(inviteGroupId)}
+            />
+          </label>
+        </div>
+        {inviteGroupId && <small>Departure comes from the invite.</small>}
 
         <div className="booking-route-insight">
           <div>
